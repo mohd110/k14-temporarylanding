@@ -5,7 +5,7 @@
 
 // ⚙️ CONFIGURE: Paste your Google Apps Script Web App URL here after setup
 // Follow the instructions in google_sheets_setup.md to get this URL
-const GOOGLE_SHEETS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyimOhlVFuLa6W1TwDhfYLCuV7iVxcfQzOiiFDl3DsQuPXTNkuiAVAaB8W97qWdHyxY/exec';
 
 // Fallback to local Express API if Google Sheets URL is not yet configured
 const USE_LOCAL_SERVER = GOOGLE_SHEETS_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
