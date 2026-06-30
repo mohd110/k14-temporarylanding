@@ -135,12 +135,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       } else {
         // ── Production (Vercel): POST to Google Sheets via Apps Script ──
-        // Apps Script requires no-cors mode; we treat any response as success
+        // Must use URLSearchParams (form-encoded) with no-cors.
+        // JSON + no-cors blocks the Content-Type header, leaving e.postData empty.
+        const formData = new URLSearchParams();
+        formData.append('referenceId', data.referenceId);
+        formData.append('fullName', data.fullName);
+        formData.append('mobileNumber', data.mobileNumber);
+        formData.append('dateOfMajlis', data.dateOfMajlis);
+        formData.append('orderNotes', data.orderNotes);
+        formData.append('timestamp', data.timestamp);
+
         submitPromise = fetch(GOOGLE_SHEETS_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
+          body: formData
         }).then(() => ({ success: true, referenceId: refId }));
       }
 

@@ -5,8 +5,19 @@
 
 function doPost(e) {
   try {
-    // Parse incoming JSON body
-    var data = JSON.parse(e.postData.contents);
+    var data;
+
+    // Try form-encoded first (sent via URLSearchParams / no-cors fetch)
+    if (e.parameter && e.parameter.fullName) {
+      data = e.parameter;
+    }
+    // Fallback: try JSON body (sent via standard fetch with Content-Type JSON)
+    else if (e.postData && e.postData.contents) {
+      data = JSON.parse(e.postData.contents);
+    }
+    else {
+      throw new Error('No data received. e.parameter and e.postData.contents are both empty.');
+    }
 
     // Open the active Google Sheet (the sheet this script is bound to)
     var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -49,6 +60,11 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
 
   } catch (err) {
+    // Log error to Apps Script logs for debugging
+    Logger.log('doPost error: ' + err.message);
+    Logger.log('e.parameter: ' + JSON.stringify(e.parameter));
+    Logger.log('e.postData: ' + JSON.stringify(e.postData));
+
     return ContentService
       .createTextOutput(JSON.stringify({ success: false, error: err.message }))
       .setMimeType(ContentService.MimeType.JSON);
